@@ -1,0 +1,523 @@
+
+<!-- Dashboard de Ventas de Pizzería -->
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Dashboard Ventas Pizzería</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background-color: #d84315;
+      color: white;
+      padding: 16px 24px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .container {
+      padding: 16px 24px 40px 24px;
+    }
+    .controls {
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    select {
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      min-width: 220px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background-color: white;
+      padding: 12px 16px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      min-width: 180px;
+    }
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 4px;
+    }
+    .card-value {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+    canvas {
+      background-color: white;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      margin-top: 20px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      font-size: 13px;
+    }
+    thead {
+      background-color: #eeeeee;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    tr:nth-child(even) td {
+      background-color: #fafafa;
+    }
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&amp;family=Fredoka:wght@400;600;700&amp;family=Luckiest+Guy&amp;display=swap" rel="stylesheet"/><style>
+/* ==== Looney Tunes Inspired Theme Override ==== */
+html, body {
+    background: radial-gradient(circle at center, #FFD54F 0%, #FFB300 40%, #F4511E 75%, #BF360C 100%);
+    font-family: 'Baloo 2', 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1A1100;
+}
+
+/* Add a subtle vignette */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: 0 0 180px rgba(0,0,0,0.45) inset;
+    z-index: 0;
+}
+
+/* Main container adjustments */
+#root, .main, .container, .content, .app, .dash-table-container {
+    background: rgba(255, 248, 225, 0.95);
+    border-radius: 28px;
+    border: 5px solid #4E342E;
+    box-shadow: 0 18px 0 #BF360C, 0 22px 40px rgba(0,0,0,0.5);
+    padding: 18px 26px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Card-style panels */
+.card, .panel, .dash-card, .card-body, .graph-card {
+    background: #FFF8E1;
+    border-radius: 24px;
+    border: 4px solid #E53935;
+    box-shadow: 0 10px 0 #FF8F00;
+    padding: 14px 18px;
+    margin: 8px;
+}
+
+/* Headers with Looney Tunes vibe */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Baloo 2', 'Fredoka', 'Luckiest Guy', system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #BF360C;
+    text-shadow: 3px 3px 0 #FFEB3B, -2px -2px 0 #F4511E;
+    margin-top: 0.6em;
+    margin-bottom: 0.25em;
+}
+
+h1 {
+    font-size: 2.4rem;
+}
+
+h2 {
+    font-size: 1.9rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+/* Accent for section headers */
+.section-title, .subtitle, .control-label {
+    background: linear-gradient(90deg, #FFB300, #FF6F00);
+    color: #3E2723;
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 3px solid #4E342E;
+    box-shadow: 0 5px 0 #F4511E;
+}
+
+/* Buttons */
+button, .btn, .dash-bootstrap, .dash-bootstrap btn, .dbc-btn {
+    background: linear-gradient(135deg, #FF6F00, #D32F2F);
+    color: #FFF8E1 !important;
+    border-radius: 999px !important;
+    border: 4px solid #4E342E !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 18px;
+    box-shadow: 0 7px 0 #BF360C;
+    transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, filter 0.08s ease-out;
+}
+
+button:hover, .btn:hover, .dbc-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 0 #BF360C;
+}
+
+button:active, .btn:active, .dbc-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #8D2609;
+}
+
+/* Inputs, dropdowns, datepickers */
+input, select, textarea, .Select-control, .Select--single > .Select-control .Select-value, .dash-dropdown, .DateInput_input {
+    background: #FFFDE7 !important;
+    border-radius: 18px !important;
+    border: 3px solid #F4511E !important;
+    box-shadow: 0 4px 0 #FF8F00 !important;
+    padding: 4px 10px !important;
+    color: #3E2723 !important;
+}
+
+.Select-menu-outer, .dropdown-menu {
+    border-radius: 18px !important;
+    border: 3px solid #F4511E !important;
+    box-shadow: 0 8px 0 #FF8F00, 0 12px 22px rgba(0,0,0,0.35) !important;
+}
+
+label, .control-label, .dash-label {
+    font-weight: 700;
+    color: #4E342E;
+}
+
+/* Tables */
+.table, table, .dash-table-container table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 4px solid #E53935;
+    box-shadow: 0 10px 0 #FF8F00;
+}
+
+.table thead th, table thead th, .dash-table-container th {
+    background: linear-gradient(90deg, #FF8F00, #F4511E);
+    color: #FFFDE7;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.table tbody tr:nth-child(even), table tbody tr:nth-child(even), .dash-table-container tr:nth-child(even) {
+    background: #FFF3E0;
+}
+
+.table tbody tr:nth-child(odd), table tbody tr:nth-child(odd), .dash-table-container tr:nth-child(odd) {
+    background: #FFE0B2;
+}
+
+.table tbody tr:hover, table tbody tr:hover, .dash-table-container tr:hover {
+    background: #FFCC80;
+}
+
+/* Plotly graph containers: keep layout but add thick borders */
+.js-plotly-plot, .dash-graph, .graph {
+    background: #FFF8E1 !important;
+    border-radius: 26px !important;
+    border: 5px solid #E53935 !important;
+    box-shadow: 0 12px 0 #FF8F00, 0 18px 30px rgba(0,0,0,0.4) !important;
+    padding: 8px !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 224, 178, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #F4511E;
+    border-radius: 999px;
+    border: 3px solid #FFE0B2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D84315;
+}
+
+/* Badges / chips */
+.badge, .label, .pill, .dbc-badge {
+    background: #FFEB3B;
+    color: #3E2723;
+    border-radius: 999px;
+    border: 3px solid #4E342E;
+    padding: 2px 10px;
+    font-weight: 800;
+}
+
+/* Footer or small text */
+footer, small, .muted, .text-muted {
+    color: #5D4037;
+}
+
+/* Optional: Looney Tunes ring header effect for the main title if present */
+.looney-header-ring {
+    position: relative;
+    display: inline-block;
+    padding: 22px 40px;
+    border-radius: 999px;
+    background: radial-gradient(circle at center, #FFEB3B 0%, #FFB300 40%, #F4511E 70%, #BF360C 100%);
+    border: 6px solid #4E342E;
+    box-shadow: 0 18px 0 #BF360C, 0 22px 40px rgba(0,0,0,0.6);
+}
+
+.looney-header-ring h1 {
+    margin: 0;
+    color: #3E2723;
+    text-shadow: 4px 4px 0 #FFEE58, -3px -3px 0 #F4511E;
+}
+</style></head>
+<body>
+<header>
+<div class="looney-header-ring"><h1>Dashboard de Ventas - Pizzería</h1></div>
+</header>
+<div class="container">
+<div class="controls">
+<label for="productoSelect"><strong>Filtrar por producto:</strong></label>
+<select id="productoSelect">
+<option value="todos">Todos los productos</option>
+</select>
+</div>
+<div class="cards">
+<div class="card">
+<div class="card-title">Unidades totales</div>
+<div class="card-value" id="unidadesTotales">0</div>
+</div>
+<div class="card">
+<div class="card-title">Ingresos totales</div>
+<div class="card-value" id="ingresosTotales">0</div>
+</div>
+<div class="card">
+<div class="card-title">Ticket promedio (Ingresos / Unidad)</div>
+<div class="card-value" id="ticketPromedio">0</div>
+</div>
+</div>
+<div class="grid">
+<div>
+<canvas id="chartVentasMes"></canvas>
+</div>
+<div>
+<canvas id="chartVentasProducto"></canvas>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Mes</th>
+<th>Unidades vendidas</th>
+<th>Ingresos</th>
+</tr>
+</thead>
+<tbody id="tablaBody"></tbody>
+</table>
+</div>
+<!-- Incluimos Chart.js desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const rawData = [{"Producto": "Pizza Fuego Napoli", "Mes": "Enero", "UnidadesVendidas": 44, "Ingresos": 8316}, {"Producto": "Pizza Fuego Napoli", "Mes": "Febrero", "UnidadesVendidas": 236, "Ingresos": 44604}, {"Producto": "Pizza Fuego Napoli", "Mes": "Marzo", "UnidadesVendidas": 203, "Ingresos": 38367}, {"Producto": "Pizza Fuego Napoli", "Mes": "Abril", "UnidadesVendidas": 142, "Ingresos": 26838}, {"Producto": "Pizza Fuego Napoli", "Mes": "Mayo", "UnidadesVendidas": 141, "Ingresos": 26649}, {"Producto": "Pizza Fuego Napoli", "Mes": "Junio", "UnidadesVendidas": 260, "Ingresos": 49140}, {"Producto": "Pizza Fuego Napoli", "Mes": "Julio", "UnidadesVendidas": 44, "Ingresos": 8316}, {"Producto": "Pizza Fuego Napoli", "Mes": "Agosto", "UnidadesVendidas": 215, "Ingresos": 40635}, {"Producto": "Pizza Fuego Napoli", "Mes": "Septiembre", "UnidadesVendidas": 76, "Ingresos": 14364}, {"Producto": "Pizza Fuego Napoli", "Mes": "Octubre", "UnidadesVendidas": 46, "Ingresos": 8694}, {"Producto": "Pizza Fuego Napoli", "Mes": "Noviembre", "UnidadesVendidas": 167, "Ingresos": 31563}, {"Producto": "Pizza Fuego Napoli", "Mes": "Diciembre", "UnidadesVendidas": 293, "Ingresos": 55377}, {"Producto": "Clásica Margarita", "Mes": "Enero", "UnidadesVendidas": 226, "Ingresos": 35934}, {"Producto": "Clásica Margarita", "Mes": "Febrero", "UnidadesVendidas": 233, "Ingresos": 37047}, {"Producto": "Clásica Margarita", "Mes": "Marzo", "UnidadesVendidas": 220, "Ingresos": 34980}, {"Producto": "Clásica Margarita", "Mes": "Abril", "UnidadesVendidas": 240, "Ingresos": 38160}, {"Producto": "Clásica Margarita", "Mes": "Mayo", "UnidadesVendidas": 163, "Ingresos": 25917}, {"Producto": "Clásica Margarita", "Mes": "Junio", "UnidadesVendidas": 55, "Ingresos": 8745}, {"Producto": "Clásica Margarita", "Mes": "Julio", "UnidadesVendidas": 255, "Ingresos": 40545}, {"Producto": "Clásica Margarita", "Mes": "Agosto", "UnidadesVendidas": 146, "Ingresos": 23214}, {"Producto": "Clásica Margarita", "Mes": "Septiembre", "UnidadesVendidas": 160, "Ingresos": 25440}, {"Producto": "Clásica Margarita", "Mes": "Octubre", "UnidadesVendidas": 123, "Ingresos": 19557}, {"Producto": "Clásica Margarita", "Mes": "Noviembre", "UnidadesVendidas": 71, "Ingresos": 11289}, {"Producto": "Clásica Margarita", "Mes": "Diciembre", "UnidadesVendidas": 279, "Ingresos": 44361}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Enero", "UnidadesVendidas": 238, "Ingresos": 47362}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Febrero", "UnidadesVendidas": 200, "Ingresos": 39800}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Marzo", "UnidadesVendidas": 132, "Ingresos": 26268}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Abril", "UnidadesVendidas": 250, "Ingresos": 49750}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Mayo", "UnidadesVendidas": 172, "Ingresos": 34228}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Junio", "UnidadesVendidas": 144, "Ingresos": 28656}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Julio", "UnidadesVendidas": 146, "Ingresos": 29054}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Agosto", "UnidadesVendidas": 83, "Ingresos": 16517}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Septiembre", "UnidadesVendidas": 45, "Ingresos": 8955}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Octubre", "UnidadesVendidas": 175, "Ingresos": 34825}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Noviembre", "UnidadesVendidas": 268, "Ingresos": 53332}, {"Producto": "Cuatro Quesos Supremo", "Mes": "Diciembre", "UnidadesVendidas": 37, "Ingresos": 7363}, {"Producto": "Pizza Ranchera", "Mes": "Enero", "UnidadesVendidas": 260, "Ingresos": 46540}, {"Producto": "Pizza Ranchera", "Mes": "Febrero", "UnidadesVendidas": 251, "Ingresos": 44929}, {"Producto": "Pizza Ranchera", "Mes": "Marzo", "UnidadesVendidas": 97, "Ingresos": 17363}, {"Producto": "Pizza Ranchera", "Mes": "Abril", "UnidadesVendidas": 196, "Ingresos": 35084}, {"Producto": "Pizza Ranchera", "Mes": "Mayo", "UnidadesVendidas": 66, "Ingresos": 11814}, {"Producto": "Pizza Ranchera", "Mes": "Junio", "UnidadesVendidas": 232, "Ingresos": 41528}, {"Producto": "Pizza Ranchera", "Mes": "Julio", "UnidadesVendidas": 216, "Ingresos": 38664}, {"Producto": "Pizza Ranchera", "Mes": "Agosto", "UnidadesVendidas": 119, "Ingresos": 21301}, {"Producto": "Pizza Ranchera", "Mes": "Septiembre", "UnidadesVendidas": 39, "Ingresos": 6981}, {"Producto": "Pizza Ranchera", "Mes": "Octubre", "UnidadesVendidas": 291, "Ingresos": 52089}, {"Producto": "Pizza Ranchera", "Mes": "Noviembre", "UnidadesVendidas": 144, "Ingresos": 25776}, {"Producto": "Pizza Ranchera", "Mes": "Diciembre", "UnidadesVendidas": 270, "Ingresos": 48330}, {"Producto": "Pizza Veggie Verde", "Mes": "Enero", "UnidadesVendidas": 209, "Ingresos": 35321}, {"Producto": "Pizza Veggie Verde", "Mes": "Febrero", "UnidadesVendidas": 237, "Ingresos": 40053}, {"Producto": "Pizza Veggie Verde", "Mes": "Marzo", "UnidadesVendidas": 232, "Ingresos": 39208}, {"Producto": "Pizza Veggie Verde", "Mes": "Abril", "UnidadesVendidas": 74, "Ingresos": 12506}, {"Producto": "Pizza Veggie Verde", "Mes": "Mayo", "UnidadesVendidas": 121, "Ingresos": 20449}, {"Producto": "Pizza Veggie Verde", "Mes": "Junio", "UnidadesVendidas": 150, "Ingresos": 25350}, {"Producto": "Pizza Veggie Verde", "Mes": "Julio", "UnidadesVendidas": 159, "Ingresos": 26871}, {"Producto": "Pizza Veggie Verde", "Mes": "Agosto", "UnidadesVendidas": 32, "Ingresos": 5408}, {"Producto": "Pizza Veggie Verde", "Mes": "Septiembre", "UnidadesVendidas": 173, "Ingresos": 29237}, {"Producto": "Pizza Veggie Verde", "Mes": "Octubre", "UnidadesVendidas": 63, "Ingresos": 10647}, {"Producto": "Pizza Veggie Verde", "Mes": "Noviembre", "UnidadesVendidas": 228, "Ingresos": 38532}, {"Producto": "Pizza Veggie Verde", "Mes": "Diciembre", "UnidadesVendidas": 211, "Ingresos": 35659}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Enero", "UnidadesVendidas": 278, "Ingresos": 13622}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Febrero", "UnidadesVendidas": 228, "Ingresos": 11172}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Marzo", "UnidadesVendidas": 122, "Ingresos": 5978}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Abril", "UnidadesVendidas": 290, "Ingresos": 14210}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Mayo", "UnidadesVendidas": 135, "Ingresos": 6615}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Junio", "UnidadesVendidas": 111, "Ingresos": 5439}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Julio", "UnidadesVendidas": 273, "Ingresos": 13377}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Agosto", "UnidadesVendidas": 123, "Ingresos": 6027}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Septiembre", "UnidadesVendidas": 41, "Ingresos": 2009}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Octubre", "UnidadesVendidas": 151, "Ingresos": 7399}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Noviembre", "UnidadesVendidas": 242, "Ingresos": 11858}, {"Producto": "Pan de Ajo Artesanal", "Mes": "Diciembre", "UnidadesVendidas": 73, "Ingresos": 3577}, {"Producto": "Alitas Búfalo", "Mes": "Enero", "UnidadesVendidas": 149, "Ingresos": 13261}, {"Producto": "Alitas Búfalo", "Mes": "Febrero", "UnidadesVendidas": 56, "Ingresos": 4984}, {"Producto": "Alitas Búfalo", "Mes": "Marzo", "UnidadesVendidas": 212, "Ingresos": 18868}, {"Producto": "Alitas Búfalo", "Mes": "Abril", "UnidadesVendidas": 153, "Ingresos": 13617}, {"Producto": "Alitas Búfalo", "Mes": "Mayo", "UnidadesVendidas": 112, "Ingresos": 9968}, {"Producto": "Alitas Búfalo", "Mes": "Junio", "UnidadesVendidas": 83, "Ingresos": 7387}, {"Producto": "Alitas Búfalo", "Mes": "Julio", "UnidadesVendidas": 178, "Ingresos": 15842}, {"Producto": "Alitas Búfalo", "Mes": "Agosto", "UnidadesVendidas": 207, "Ingresos": 18423}, {"Producto": "Alitas Búfalo", "Mes": "Septiembre", "UnidadesVendidas": 283, "Ingresos": 25187}, {"Producto": "Alitas Búfalo", "Mes": "Octubre", "UnidadesVendidas": 142, "Ingresos": 12638}, {"Producto": "Alitas Búfalo", "Mes": "Noviembre", "UnidadesVendidas": 64, "Ingresos": 5696}, {"Producto": "Alitas Búfalo", "Mes": "Diciembre", "UnidadesVendidas": 253, "Ingresos": 22517}, {"Producto": "Nachos de la Casa", "Mes": "Enero", "UnidadesVendidas": 196, "Ingresos": 14700}, {"Producto": "Nachos de la Casa", "Mes": "Febrero", "UnidadesVendidas": 216, "Ingresos": 16200}, {"Producto": "Nachos de la Casa", "Mes": "Marzo", "UnidadesVendidas": 47, "Ingresos": 3525}, {"Producto": "Nachos de la Casa", "Mes": "Abril", "UnidadesVendidas": 107, "Ingresos": 8025}, {"Producto": "Nachos de la Casa", "Mes": "Mayo", "UnidadesVendidas": 234, "Ingresos": 17550}, {"Producto": "Nachos de la Casa", "Mes": "Junio", "UnidadesVendidas": 253, "Ingresos": 18975}, {"Producto": "Nachos de la Casa", "Mes": "Julio", "UnidadesVendidas": 141, "Ingresos": 10575}, {"Producto": "Nachos de la Casa", "Mes": "Agosto", "UnidadesVendidas": 245, "Ingresos": 18375}, {"Producto": "Nachos de la Casa", "Mes": "Septiembre", "UnidadesVendidas": 255, "Ingresos": 19125}, {"Producto": "Nachos de la Casa", "Mes": "Octubre", "UnidadesVendidas": 128, "Ingresos": 9600}, {"Producto": "Nachos de la Casa", "Mes": "Noviembre", "UnidadesVendidas": 271, "Ingresos": 20325}, {"Producto": "Nachos de la Casa", "Mes": "Diciembre", "UnidadesVendidas": 100, "Ingresos": 7500}, {"Producto": "Volcán de Chocolate", "Mes": "Enero", "UnidadesVendidas": 87, "Ingresos": 6003}, {"Producto": "Volcán de Chocolate", "Mes": "Febrero", "UnidadesVendidas": 211, "Ingresos": 14559}, {"Producto": "Volcán de Chocolate", "Mes": "Marzo", "UnidadesVendidas": 198, "Ingresos": 13662}, {"Producto": "Volcán de Chocolate", "Mes": "Abril", "UnidadesVendidas": 59, "Ingresos": 4071}, {"Producto": "Volcán de Chocolate", "Mes": "Mayo", "UnidadesVendidas": 253, "Ingresos": 17457}, {"Producto": "Volcán de Chocolate", "Mes": "Junio", "UnidadesVendidas": 75, "Ingresos": 5175}, {"Producto": "Volcán de Chocolate", "Mes": "Julio", "UnidadesVendidas": 245, "Ingresos": 16905}, {"Producto": "Volcán de Chocolate", "Mes": "Agosto", "UnidadesVendidas": 22, "Ingresos": 1518}, {"Producto": "Volcán de Chocolate", "Mes": "Septiembre", "UnidadesVendidas": 243, "Ingresos": 16767}, {"Producto": "Volcán de Chocolate", "Mes": "Octubre", "UnidadesVendidas": 240, "Ingresos": 16560}, {"Producto": "Volcán de Chocolate", "Mes": "Noviembre", "UnidadesVendidas": 238, "Ingresos": 16422}, {"Producto": "Volcán de Chocolate", "Mes": "Diciembre", "UnidadesVendidas": 206, "Ingresos": 14214}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Enero", "UnidadesVendidas": 152, "Ingresos": 8968}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Febrero", "UnidadesVendidas": 217, "Ingresos": 12803}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Marzo", "UnidadesVendidas": 97, "Ingresos": 5723}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Abril", "UnidadesVendidas": 238, "Ingresos": 14042}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Mayo", "UnidadesVendidas": 175, "Ingresos": 10325}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Junio", "UnidadesVendidas": 148, "Ingresos": 8732}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Julio", "UnidadesVendidas": 161, "Ingresos": 9499}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Agosto", "UnidadesVendidas": 179, "Ingresos": 10561}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Septiembre", "UnidadesVendidas": 30, "Ingresos": 1770}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Octubre", "UnidadesVendidas": 59, "Ingresos": 3481}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Noviembre", "UnidadesVendidas": 88, "Ingresos": 5192}, {"Producto": "Mini Cheesecake Frutos Rojos", "Mes": "Diciembre", "UnidadesVendidas": 52, "Ingresos": 3068}, {"Producto": "Limonada Mineral", "Mes": "Enero", "UnidadesVendidas": 143, "Ingresos": 5577}, {"Producto": "Limonada Mineral", "Mes": "Febrero", "UnidadesVendidas": 207, "Ingresos": 8073}, {"Producto": "Limonada Mineral", "Mes": "Marzo", "UnidadesVendidas": 203, "Ingresos": 7917}, {"Producto": "Limonada Mineral", "Mes": "Abril", "UnidadesVendidas": 151, "Ingresos": 5889}, {"Producto": "Limonada Mineral", "Mes": "Mayo", "UnidadesVendidas": 259, "Ingresos": 10101}, {"Producto": "Limonada Mineral", "Mes": "Junio", "UnidadesVendidas": 178, "Ingresos": 6942}, {"Producto": "Limonada Mineral", "Mes": "Julio", "UnidadesVendidas": 42, "Ingresos": 1638}, {"Producto": "Limonada Mineral", "Mes": "Agosto", "UnidadesVendidas": 234, "Ingresos": 9126}, {"Producto": "Limonada Mineral", "Mes": "Septiembre", "UnidadesVendidas": 180, "Ingresos": 7020}, {"Producto": "Limonada Mineral", "Mes": "Octubre", "UnidadesVendidas": 197, "Ingresos": 7683}, {"Producto": "Limonada Mineral", "Mes": "Noviembre", "UnidadesVendidas": 178, "Ingresos": 6942}, {"Producto": "Limonada Mineral", "Mes": "Diciembre", "UnidadesVendidas": 175, "Ingresos": 6825}, {"Producto": "Refresco 600ml", "Mes": "Enero", "UnidadesVendidas": 45, "Ingresos": 1440}, {"Producto": "Refresco 600ml", "Mes": "Febrero", "UnidadesVendidas": 176, "Ingresos": 5632}, {"Producto": "Refresco 600ml", "Mes": "Marzo", "UnidadesVendidas": 242, "Ingresos": 7744}, {"Producto": "Refresco 600ml", "Mes": "Abril", "UnidadesVendidas": 105, "Ingresos": 3360}, {"Producto": "Refresco 600ml", "Mes": "Mayo", "UnidadesVendidas": 188, "Ingresos": 6016}, {"Producto": "Refresco 600ml", "Mes": "Junio", "UnidadesVendidas": 28, "Ingresos": 896}, {"Producto": "Refresco 600ml", "Mes": "Julio", "UnidadesVendidas": 117, "Ingresos": 3744}, {"Producto": "Refresco 600ml", "Mes": "Agosto", "UnidadesVendidas": 142, "Ingresos": 4544}, {"Producto": "Refresco 600ml", "Mes": "Septiembre", "UnidadesVendidas": 295, "Ingresos": 9440}, {"Producto": "Refresco 600ml", "Mes": "Octubre", "UnidadesVendidas": 80, "Ingresos": 2560}, {"Producto": "Refresco 600ml", "Mes": "Noviembre", "UnidadesVendidas": 97, "Ingresos": 3104}, {"Producto": "Refresco 600ml", "Mes": "Diciembre", "UnidadesVendidas": 134, "Ingresos": 4288}, {"Producto": "Malteada Vainilla", "Mes": "Enero", "UnidadesVendidas": 297, "Ingresos": 16335}, {"Producto": "Malteada Vainilla", "Mes": "Febrero", "UnidadesVendidas": 258, "Ingresos": 14190}, {"Producto": "Malteada Vainilla", "Mes": "Marzo", "UnidadesVendidas": 29, "Ingresos": 1595}, {"Producto": "Malteada Vainilla", "Mes": "Abril", "UnidadesVendidas": 85, "Ingresos": 4675}, {"Producto": "Malteada Vainilla", "Mes": "Mayo", "UnidadesVendidas": 250, "Ingresos": 13750}, {"Producto": "Malteada Vainilla", "Mes": "Junio", "UnidadesVendidas": 36, "Ingresos": 1980}, {"Producto": "Malteada Vainilla", "Mes": "Julio", "UnidadesVendidas": 259, "Ingresos": 14245}, {"Producto": "Malteada Vainilla", "Mes": "Agosto", "UnidadesVendidas": 98, "Ingresos": 5390}, {"Producto": "Malteada Vainilla", "Mes": "Septiembre", "UnidadesVendidas": 276, "Ingresos": 15180}, {"Producto": "Malteada Vainilla", "Mes": "Octubre", "UnidadesVendidas": 102, "Ingresos": 5610}, {"Producto": "Malteada Vainilla", "Mes": "Noviembre", "UnidadesVendidas": 141, "Ingresos": 7755}, {"Producto": "Malteada Vainilla", "Mes": "Diciembre", "UnidadesVendidas": 205, "Ingresos": 11275}, {"Producto": "Servicio de Catering Familiar", "Mes": "Enero", "UnidadesVendidas": 55, "Ingresos": 30195}, {"Producto": "Servicio de Catering Familiar", "Mes": "Febrero", "UnidadesVendidas": 175, "Ingresos": 96075}, {"Producto": "Servicio de Catering Familiar", "Mes": "Marzo", "UnidadesVendidas": 161, "Ingresos": 88389}, {"Producto": "Servicio de Catering Familiar", "Mes": "Abril", "UnidadesVendidas": 239, "Ingresos": 131211}, {"Producto": "Servicio de Catering Familiar", "Mes": "Mayo", "UnidadesVendidas": 298, "Ingresos": 163602}, {"Producto": "Servicio de Catering Familiar", "Mes": "Junio", "UnidadesVendidas": 206, "Ingresos": 113094}, {"Producto": "Servicio de Catering Familiar", "Mes": "Julio", "UnidadesVendidas": 134, "Ingresos": 73566}, {"Producto": "Servicio de Catering Familiar", "Mes": "Agosto", "UnidadesVendidas": 133, "Ingresos": 73017}, {"Producto": "Servicio de Catering Familiar", "Mes": "Septiembre", "UnidadesVendidas": 137, "Ingresos": 75213}, {"Producto": "Servicio de Catering Familiar", "Mes": "Octubre", "UnidadesVendidas": 247, "Ingresos": 135603}, {"Producto": "Servicio de Catering Familiar", "Mes": "Noviembre", "UnidadesVendidas": 109, "Ingresos": 59841}, {"Producto": "Servicio de Catering Familiar", "Mes": "Diciembre", "UnidadesVendidas": 66, "Ingresos": 36234}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Enero", "UnidadesVendidas": 113, "Ingresos": 3955}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Febrero", "UnidadesVendidas": 26, "Ingresos": 910}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Marzo", "UnidadesVendidas": 49, "Ingresos": 1715}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Abril", "UnidadesVendidas": 45, "Ingresos": 1575}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Mayo", "UnidadesVendidas": 236, "Ingresos": 8260}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Junio", "UnidadesVendidas": 222, "Ingresos": 7770}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Julio", "UnidadesVendidas": 215, "Ingresos": 7525}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Agosto", "UnidadesVendidas": 149, "Ingresos": 5215}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Septiembre", "UnidadesVendidas": 220, "Ingresos": 7700}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Octubre", "UnidadesVendidas": 65, "Ingresos": 2275}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Noviembre", "UnidadesVendidas": 272, "Ingresos": 9520}, {"Producto": "Decoración de Pizza Personalizada", "Mes": "Diciembre", "UnidadesVendidas": 160, "Ingresos": 5600}, {"Producto": "Entrega Express", "Mes": "Enero", "UnidadesVendidas": 282, "Ingresos": 7050}, {"Producto": "Entrega Express", "Mes": "Febrero", "UnidadesVendidas": 62, "Ingresos": 1550}, {"Producto": "Entrega Express", "Mes": "Marzo", "UnidadesVendidas": 159, "Ingresos": 3975}, {"Producto": "Entrega Express", "Mes": "Abril", "UnidadesVendidas": 214, "Ingresos": 5350}, {"Producto": "Entrega Express", "Mes": "Mayo", "UnidadesVendidas": 158, "Ingresos": 3950}, {"Producto": "Entrega Express", "Mes": "Junio", "UnidadesVendidas": 144, "Ingresos": 3600}, {"Producto": "Entrega Express", "Mes": "Julio", "UnidadesVendidas": 66, "Ingresos": 1650}, {"Producto": "Entrega Express", "Mes": "Agosto", "UnidadesVendidas": 126, "Ingresos": 3150}, {"Producto": "Entrega Express", "Mes": "Septiembre", "UnidadesVendidas": 86, "Ingresos": 2150}, {"Producto": "Entrega Express", "Mes": "Octubre", "UnidadesVendidas": 104, "Ingresos": 2600}, {"Producto": "Entrega Express", "Mes": "Noviembre", "UnidadesVendidas": 211, "Ingresos": 5275}, {"Producto": "Entrega Express", "Mes": "Diciembre", "UnidadesVendidas": 196, "Ingresos": 4900}];
+
+    const mesesOrdenados = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    const selectProducto = document.getElementById("productoSelect");
+    const tablaBody = document.getElementById("tablaBody");
+    const unidadesTotalesEl = document.getElementById("unidadesTotales");
+    const ingresosTotalesEl = document.getElementById("ingresosTotales");
+    const ticketPromedioEl = document.getElementById("ticketPromedio");
+
+    const productosUnicos = Array.from(new Set(rawData.map(r => r.Producto))).sort();
+    productosUnicos.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p;
+      opt.textContent = p;
+      selectProducto.appendChild(opt);
+    });
+
+    let chartVentasMes;
+    let chartVentasProducto;
+
+    function formatearNumero(valor) {
+      if (isNaN(valor)) return "0";
+      return valor.toLocaleString("es-ES");
+    }
+
+    function actualizarDashboard() {
+      const productoSeleccionado = selectProducto.value;
+      let datosFiltrados = rawData;
+      if (productoSeleccionado !== "todos") {
+        datosFiltrados = rawData.filter(r => r.Producto === productoSeleccionado);
+      }
+
+      let unidadesTotales = 0;
+      let ingresosTotales = 0;
+      datosFiltrados.forEach(r => {
+        unidadesTotales += Number(r.UnidadesVendidas);
+        ingresosTotales += Number(r.Ingresos);
+      });
+      const ticketPromedio = unidadesTotales > 0 ? ingresosTotales / unidadesTotales : 0;
+
+      unidadesTotalesEl.textContent = formatearNumero(unidadesTotales);
+      ingresosTotalesEl.textContent = formatearNumero(Math.round(ingresosTotales));
+      ticketPromedioEl.textContent = formatearNumero(ticketPromedio.toFixed(2));
+
+      const ventasPorMes = {};
+      mesesOrdenados.forEach(m => ventasPorMes[m] = 0);
+      datosFiltrados.forEach(r => {
+        if (ventasPorMes.hasOwnProperty(r.Mes)) {
+          ventasPorMes[r.Mes] += Number(r.UnidadesVendidas);
+        }
+      });
+
+      const labelsMes = mesesOrdenados;
+      const valoresMes = labelsMes.map(m => ventasPorMes[m]);
+
+      const ventasPorProducto = {};
+      datosFiltrados.forEach(r => {
+        if (!ventasPorProducto.hasOwnProperty(r.Producto)) {
+          ventasPorProducto[r.Producto] = 0;
+        }
+        ventasPorProducto[r.Producto] += Number(r.UnidadesVendidas);
+      });
+
+      const labelsProd = Object.keys(ventasPorProducto);
+      const valoresProd = labelsProd.map(p => ventasPorProducto[p]);
+
+      while (tablaBody.firstChild) {
+        tablaBody.removeChild(tablaBody.firstChild);
+      }
+      datosFiltrados.forEach(r => {
+        const tr = document.createElement("tr");
+        const tdProd = document.createElement("td");
+        const tdMes = document.createElement("td");
+        const tdUni = document.createElement("td");
+        const tdIng = document.createElement("td");
+        tdProd.textContent = r.Producto;
+        tdMes.textContent = r.Mes;
+        tdUni.textContent = r.UnidadesVendidas;
+        tdIng.textContent = r.Ingresos;
+        tr.appendChild(tdProd);
+        tr.appendChild(tdMes);
+        tr.appendChild(tdUni);
+        tr.appendChild(tdIng);
+        tablaBody.appendChild(tr);
+      });
+
+      const ctxMes = document.getElementById("chartVentasMes").getContext("2d");
+      const ctxProd = document.getElementById("chartVentasProducto").getContext("2d");
+
+      if (chartVentasMes) {
+        chartVentasMes.destroy();
+      }
+      if (chartVentasProducto) {
+        chartVentasProducto.destroy();
+      }
+
+      chartVentasMes = new Chart(ctxMes, {
+        type: "line",
+        data: {
+          labels: labelsMes,
+          datasets: [{
+            label: "Unidades vendidas por mes",
+            data: valoresMes,
+            borderColor: "#1e88e5",
+            backgroundColor: "rgba(30,136,229,0.15)",
+            tension: 0.25,
+            fill: true,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: true
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+
+      chartVentasProducto = new Chart(ctxProd, {
+        type: "bar",
+        data: {
+          labels: labelsProd,
+          datasets: [{
+            label: "Unidades vendidas por producto",
+            data: valoresProd,
+            backgroundColor: "#e53935"
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    selectProducto.addEventListener("change", actualizarDashboard);
+
+    actualizarDashboard();
+  </script>
+</body>
+</html>
